@@ -2,7 +2,7 @@
   "manifest_version": 3,
   "name": "제타 서식 버튼",
   "description": "제타 채팅에서 선택한 문장과 줄에 서식을 적용합니다.",
-  "version": "0.2.0",
+  "version": "0.2.1",
   "content_scripts": [
     {
       "matches": [
