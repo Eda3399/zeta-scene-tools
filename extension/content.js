@@ -1,8 +1,12 @@
 (() => {
+  const { origin, pathname, ancestorOrigins } = location;
+  const embeddedChat = isZetaChatFrame(origin, pathname, ancestorOrigins?.[0]);
+  if (origin === "https://frame.pingpong.ai" && !embeddedChat) return;
+
   const editorSelector = "textarea, [contenteditable='true'], [contenteditable='plaintext-only']";
   const chatPath = /\/(?:chats?|talks?|conversations?|play)(?:\/|$)/i;
   const excludedPath = /\/(?:comments?|create|edit|settings|search|feed)(?:\/|$)/i;
-  const chatLabel = /메시지|하고 싶은 말|message|reply|답변을 입력/i;
+  const chatLabel = /내용 입력하기|메시지|하고 싶은 말|message|reply|답변을 입력/i;
   let editor;
   let composing = false;
   let pending = false;
@@ -34,7 +38,7 @@
     const label = ["placeholder", "aria-label", "data-placeholder"]
       .map((attribute) => field.getAttribute(attribute) ?? "")
       .join(" ");
-    return chatPath.test(location.pathname) || chatLabel.test(label);
+    return chatLabel.test(label) || chatPath.test(location.pathname) || (embeddedChat && field instanceof HTMLTextAreaElement);
   }
 
   function syncToolbar() {

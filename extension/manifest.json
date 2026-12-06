@@ -2,13 +2,35 @@
   "manifest_version": 3,
   "name": "제타 연출 버튼",
   "description": "제타 채팅에서 행동 지문과 장면 전환 초안을 넣습니다.",
-  "version": "0.1.0",
+  "version": "0.1.1",
   "content_scripts": [
     {
-      "matches": ["https://zeta-ai.io/*", "https://www.zeta-ai.io/*"],
-      "js": ["compose.js", "content.js"],
-      "css": ["toolbar.css"],
+      "matches": [
+        "https://zeta-ai.io/*",
+        "https://www.zeta-ai.io/*"
+      ],
+      "js": [
+        "compose.js",
+        "content.js"
+      ],
+      "css": [
+        "toolbar.css"
+      ],
       "run_at": "document_idle"
+    },
+    {
+      "matches": [
+        "https://frame.pingpong.ai/v1/index.html*"
+      ],
+      "js": [
+        "compose.js",
+        "content.js"
+      ],
+      "css": [
+        "toolbar.css"
+      ],
+      "run_at": "document_idle",
+      "all_frames": true
     }
   ]
 }
