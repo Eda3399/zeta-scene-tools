@@ -1,40 +1,104 @@
 .zeta-scene-tools {
   position: fixed;
   z-index: 1500;
-  display: flex;
-  align-items: center;
-  gap: 6px;
-  padding: 5px;
-  border: 1px solid #454063;
-  border-radius: 12px;
-  background: #211c32;
-  box-shadow: 0 3px 12px #15111f55;
-  font: 600 12px/1.4 system-ui, sans-serif;
+  color: #f6f0ff;
+  font: 600 13px/1.35 system-ui, sans-serif;
 }
 
-.zeta-scene-tools[hidden] {
+.zeta-scene-tools[hidden],
+.zeta-format-panel[hidden] {
   display: none;
 }
 
 .zeta-scene-tools button {
   appearance: none;
-  padding: 5px 9px;
-  border: 1px solid #625786;
-  border-radius: 8px;
-  color: #f6f0ff;
-  background: #393052;
+  color: inherit;
   font: inherit;
-  white-space: nowrap;
   cursor: pointer;
+}
+
+.zeta-format-toggle {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  padding: 6px 10px;
+  border: 1px solid #75659a;
+  border-radius: 999px;
+  background: #322747;
+  box-shadow: 0 2px 9px #15111f55;
+}
+
+.zeta-format-toggle::after {
+  content: "";
+  width: 0;
+  height: 0;
+  border: 4px solid transparent;
+  border-bottom-color: #ddcaff;
+  border-top: 0;
+  transform: translateY(-1px);
+}
+
+.zeta-format-toggle[aria-expanded="true"]::after {
+  transform: rotate(180deg);
+}
+
+.zeta-format-panel {
+  position: absolute;
+  right: 0;
+  bottom: calc(100% + 7px);
+  box-sizing: border-box;
+  width: min(192px, calc(100vw - 16px));
+  overflow: auto;
+  overscroll-behavior: contain;
+  padding: 7px;
+  border: 1px solid #5b4c76;
+  border-radius: 13px;
+  background: #211b2d;
+  box-shadow: 0 8px 20px #100b1c77;
+}
+
+.zeta-format-status {
+  margin: 0;
+  padding: 4px 6px 7px;
+  color: #e0d2f4;
+  font-size: 11px;
+}
+
+.zeta-format-group {
+  padding: 4px 0;
+  border-top: 1px solid #423652;
+}
+
+.zeta-format-group p {
+  margin: 0;
+  padding: 3px 6px;
+  color: #ccb8ec;
+  font-size: 11px;
+}
+
+.zeta-format-option {
+  display: grid;
+  grid-template-columns: 37px 1fr;
+  align-items: center;
+  width: 100%;
+  padding: 4px 6px;
+  border: 0;
+  border-radius: 6px;
+  background: transparent;
+  text-align: left;
+}
+
+.zeta-format-option code {
+  color: #ddcaff;
+  font: 600 12px/1.35 ui-monospace, monospace;
 }
 
 .zeta-scene-tools button:hover,
 .zeta-scene-tools button:focus-visible {
-  border-color: #c4abff;
-  background: #51436e;
+  background: #493a62;
 }
 
 .zeta-scene-tools button:focus-visible {
-  outline: 2px solid #c4abff;
-  outline-offset: 2px;
+  outline: 2px solid #c5abf9;
+  outline-offset: -2px;
 }
