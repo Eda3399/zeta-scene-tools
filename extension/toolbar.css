@@ -1,0 +1,40 @@
+.zeta-scene-tools {
+  position: fixed;
+  z-index: 1500;
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  padding: 5px;
+  border: 1px solid #454063;
+  border-radius: 12px;
+  background: #211c32;
+  box-shadow: 0 3px 12px #15111f55;
+  font: 600 12px/1.4 system-ui, sans-serif;
+}
+
+.zeta-scene-tools[hidden] {
+  display: none;
+}
+
+.zeta-scene-tools button {
+  appearance: none;
+  padding: 5px 9px;
+  border: 1px solid #625786;
+  border-radius: 8px;
+  color: #f6f0ff;
+  background: #393052;
+  font: inherit;
+  white-space: nowrap;
+  cursor: pointer;
+}
+
+.zeta-scene-tools button:hover,
+.zeta-scene-tools button:focus-visible {
+  border-color: #c4abff;
+  background: #51436e;
+}
+
+.zeta-scene-tools button:focus-visible {
+  outline: 2px solid #c4abff;
+  outline-offset: 2px;
+}
