@@ -1,8 +1,8 @@
 {
   "manifest_version": 3,
-  "name": "제타 연출 버튼",
-  "description": "제타 채팅에서 행동 지문과 장면 전환 초안을 넣습니다.",
-  "version": "0.1.1",
+  "name": "제타 서식 버튼",
+  "description": "제타 채팅에서 선택한 문장과 줄에 서식을 적용합니다.",
+  "version": "0.2.0",
   "content_scripts": [
     {
       "matches": [
