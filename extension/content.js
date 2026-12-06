@@ -150,7 +150,11 @@
   toggle.addEventListener("click", (event) => {
     const open = panel.hidden;
     setPanelOpen(open);
-    if (open && event.detail === 0) panel.querySelector("button")?.focus();
+    if (open && document.activeElement !== editor) {
+      // Keep pointer and accessibility activation inside the chat iframe so Escape works.
+      const focusTarget = event.detail === 0 ? panel.querySelector("button") : toggle;
+      focusTarget?.focus({ preventScroll: true });
+    }
   });
   document.addEventListener("pointerdown", (event) => {
     if (!toolbar.contains(event.target) && !panel.hidden) setPanelOpen(false);
