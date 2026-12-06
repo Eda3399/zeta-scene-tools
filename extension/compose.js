@@ -12,3 +12,10 @@ function createSceneDraft(value, draft) {
     end: value.length + separator.length + draft.length - 1
   };
 }
+
+function isZetaChatFrame(origin, path, parentOrigin) {
+  const zetaOrigins = ["https://zeta-ai.io", "https://www.zeta-ai.io"];
+  return origin === "https://frame.pingpong.ai"
+    && path === "/v1/index.html"
+    && zetaOrigins.includes(parentOrigin);
+}
